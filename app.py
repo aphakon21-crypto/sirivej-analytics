@@ -137,21 +137,22 @@ LOG_PATH = DATA_DIR / "log.csv"
 
 
 # ============================== LOAD CSS (UTF-8) ==============================
-def inject_css(relative_path: str):
+ddef inject_css(relative_path: str):
     """
-    โหลดไฟล์ CSS ที่ assets/style.css (เข้ารหัส UTF-8)
+    โหลดไฟล์ CSS โดยอิงตำแหน่งจากไฟล์ app.py เป็นหลัก
     """
-    here = Path(__file__).resolve()
-    root = here.parents[2]           # project root
-    css_path = (root / relative_path).resolve()
+    # ใช้ Path ปัจจุบันของ app.py เลย ไม่ต้องถอยหลัง 2 ชั้น
+    here = Path(__file__).resolve().parent
+    css_path = here / relative_path
+    
     if not css_path.exists():
-        st.warning(f"ไม่พบไฟล์ CSS: {css_path}")
+        st.warning(f"⚠️ ไม่พบไฟล์ CSS ที่ตำแหน่ง: {css_path}")
         return
+        
     css = css_path.read_text(encoding="utf-8", errors="ignore")
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-
-# เรียกใช้ CSS (อย่าลืมสร้าง/แก้ใน assets/style.css)
+# เรียกใช้ (ตรวจสอบให้แน่ใจว่าโฟลเดอร์ assets อยู่ในระดับเดียวกับ app.py)
 inject_css("assets/style.css")
 
 # Tab Animation (เพิ่มคลาสให้คอนเทนเนอร์หลักเพื่อช่วยให้เกิด effect เวลาเปลี่ยนแท็บ)
