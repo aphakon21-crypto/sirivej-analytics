@@ -127,7 +127,11 @@ st.set_page_config(
 
 # เตรียม path หลัก + โฟลเดอร์ข้อมูล
 ROOT = Path(__file__).resolve().parents[2]   # project root
-DATA_DIR = ROOT / "data"
+# เปลี่ยนการอ้างอิงตำแหน่ง ให้ระบุว่าเอาไว้ในโฟลเดอร์เดียวกับไฟล์ app.py
+BASE_DIR = Path(__file__).parent
+DATA_DIR = BASE_DIR / "data"
+
+# คำสั่งสร้างโฟลเดอร์ (จะทำงานได้ปกติเพราะอยู่ในพื้นที่ที่ได้รับอนุญาตแล้ว)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 LOG_PATH = DATA_DIR / "log.csv"
 
