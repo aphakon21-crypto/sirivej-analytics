@@ -137,23 +137,7 @@ LOG_PATH = DATA_DIR / "log.csv"
 
 
 # ============================== LOAD CSS (UTF-8) ==============================
-def inject_css(relative_path: str):
-    """
-    โหลดไฟล์ CSS โดยอิงตำแหน่งจากไฟล์ app.py เป็นหลัก
-    """
-    # ใช้ Path ปัจจุบันของ app.py เลย ไม่ต้องถอยหลัง 2 ชั้น
-    here = Path(__file__).resolve().parent
-    css_path = here / relative_path
-    
-    if not css_path.exists():
-        st.warning(f"⚠️ ไม่พบไฟล์ CSS ที่ตำแหน่ง: {css_path}")
-        return
-        
-    css = css_path.read_text(encoding="utf-8", errors="ignore")
-    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
-# เรียกใช้ (ตรวจสอบให้แน่ใจว่าโฟลเดอร์ assets อยู่ในระดับเดียวกับ app.py)
-inject_css("assets/style.css")
 
 # Tab Animation (เพิ่มคลาสให้คอนเทนเนอร์หลักเพื่อช่วยให้เกิด effect เวลาเปลี่ยนแท็บ)
 st.markdown(
@@ -1121,3 +1105,20 @@ def main():
     """, unsafe_allow_html=True)
 if __name__ == "__main__":
     main()
+def inject_css(relative_path: str):
+    """
+    โหลดไฟล์ CSS โดยอิงตำแหน่งจากไฟล์ app.py เป็นหลัก
+    """
+    # ใช้ Path ปัจจุบันของ app.py เลย ไม่ต้องถอยหลัง 2 ชั้น
+    here = Path(__file__).resolve().parent
+    css_path = here / relative_path
+    
+    if not css_path.exists():
+        st.warning(f"⚠️ ไม่พบไฟล์ CSS ที่ตำแหน่ง: {css_path}")
+        return
+        
+    css = css_path.read_text(encoding="utf-8", errors="ignore")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+# เรียกใช้ (ตรวจสอบให้แน่ใจว่าโฟลเดอร์ assets อยู่ในระดับเดียวกับ app.py)
+inject_css("assets/style.css")
