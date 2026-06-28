@@ -137,7 +137,7 @@ LOG_PATH = DATA_DIR / "log.csv"
 
 
 # ============================== LOAD CSS (UTF-8) ==============================
-ddef inject_css(relative_path: str):
+def inject_css(relative_path: str):
     """
     โหลดไฟล์ CSS โดยอิงตำแหน่งจากไฟล์ app.py เป็นหลัก
     """
